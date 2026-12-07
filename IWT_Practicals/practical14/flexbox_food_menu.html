@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Experiment 14 - Food Menu using Flexbox</title>
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  /* Body: flex container, direction column (items stack top to bottom) */
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: Arial, sans-serif;
+    background-color: #fdf2e3;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  /* Header: ALIGNMENT (title left, links right) */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8mm 10mm;
+    background-color: #b03a2e;
+    color: white;
+  }
+  .header h1 { margin: 0 0 2mm 0; font-size: 32px; }
+  .header p  { margin: 0; }
+  .header ul {
+    display: flex;               /* links in a row */
+    gap: 6mm;                    /* SPACING */
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-weight: bold;
+  }
+  .header a:hover { color: #f4d03f; }
+
+  /* Category tabs: centered row */
+  .tabs {
+    display: flex;
+    justify-content: center;
+    gap: 6mm;
+    padding: 4mm;
+    background-color: #f4d03f;
+    border-bottom: 4px solid #b7950b;
+    font-weight: bold;
+  }
+  .tabs a {
+    padding: 2mm 5mm;
+    background-color: white;
+    border: 2px solid #b7950b;
+  }
+  .tabs a:hover { background-color: #b03a2e; color: white; }
+
+  /* Menu container: WRAPPING + SPACING */
+  .container {
+    flex: 1;                     /* SIZING: grow to fill the page */
+    display: flex;
+    flex-wrap: wrap;             /* cards move to next line */
+    gap: 5mm;
+    padding: 5mm;
+  }
+
+  /* Card: SIZING with flex-grow, flex-shrink, flex-basis */
+  .card {
+    flex: 1 1 30%;
+    min-height: 105mm;
+    display: flex;
+    flex-direction: column;      /* picture on top, details below */
+    background-color: white;
+    border: 3px solid #b03a2e;
+  }
+  .card:target { outline: 4px solid #27ae60; }   /* highlights the clicked dish */
+  .pic {
+    height: 38mm;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+  }
+  .info {
+    flex: 1;                     /* fill remaining height */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 4mm;
+  }
+  .info p { margin: 0; }
+
+  /* Row: dish name left, price right */
+  .row { display: flex; justify-content: space-between; align-items: center; }
+  .row h3 { margin: 0; font-size: 19px; }
+  .price { font-size: 20px; font-weight: bold; color: #c0392b; }
+
+  /* Tags that wrap */
+  .tags { display: flex; flex-wrap: wrap; gap: 2mm; }
+  .tags span {
+    padding: 1mm 3mm;
+    background-color: #fdebd0;
+    border: 1px solid #b03a2e;
+    font-size: 13px;
+  }
+
+  /* Rating left, button right */
+  .bottom { display: flex; justify-content: space-between; align-items: center; }
+  .btn {
+    padding: 2mm 5mm;
+    background-color: #27ae60;
+    border: 2px solid #1e8449;
+    color: white;
+    font-weight: bold;
+  }
+  .btn:hover { background-color: #1e8449; }
+
+  /* Footer: three boxes spread equally */
+  .footer {
+    display: flex;
+    justify-content: space-around;
+    padding: 6mm;
+    background-color: #b03a2e;
+    color: white;
+    text-align: center;
+  }
+  .footer p { margin: 0 0 1mm 0; }
+
+  /* ---------- PRINT VIEW (one A4 page) ---------- */
+  @media print {
+    @page { size: A4; margin: 0; }
+    html, body {
+      width: 210mm;
+      height: 297mm;
+      min-height: 0;
+      overflow: hidden;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .header { height: 32mm; padding: 0 8mm; }
+    .header h1 { font-size: 26px; }
+    .header p { font-size: 13px; }
+    .header ul { font-size: 14px; gap: 4mm; }
+    .tabs { height: 14mm; padding: 0; align-items: center; font-size: 13px; }
+    .tabs a { padding: 1mm 4mm; }
+    .container { flex: none; height: 217mm; padding: 4mm; gap: 4mm; }
+    .card { min-height: 0; }
+    .pic { height: 32mm; font-size: 18px; }
+    .info { padding: 3mm; font-size: 12px; }
+    .row h3 { font-size: 16px; }
+    .price { font-size: 17px; }
+    .tags span { font-size: 11px; }
+    .footer { height: 34mm; padding: 0 4mm; align-items: center; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER: links jump to sections using href="#id" -->
+<div class="header" id="home">
+  <div>
+    <h1>Spice Garden Restaurant</h1>
+    <p>Fresh, tasty and hot food served every day</p>
+  </div>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#offers">Offers</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</div>
+
+<!-- CATEGORY TABS: each link jumps to a dish card -->
+<div class="tabs">
+  <a href="#starter">Starters</a>
+  <a href="#main">Main Course</a>
+  <a href="#breakfast">Breakfast</a>
+  <a href="#dessert">Desserts</a>
+  <a href="#drinks">Drinks</a>
+</div>
+
+<div class="container" id="menu">
+
+  <div class="card" id="main">
+    <div class="pic" style="background-color:#e67e22;">MAIN COURSE</div>
+    <div class="info">
+      <div class="row"><h3>Paneer Butter Masala</h3><span class="price">Rs. 220</span></div>
+      <p>Soft paneer cubes cooked in a creamy tomato and butter gravy.</p>
+      <div class="tags"><span>Veg</span><span>Spicy</span><span>Best Seller</span></div>
+      <div class="bottom"><span>Rating: 4.8 / 5</span><a class="btn" href="#offers">Order</a></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="pic" style="background-color:#c0392b;">MAIN COURSE</div>
+    <div class="info">
+      <div class="row"><h3>Veg Biryani</h3><span class="price">Rs. 180</span></div>
+      <p>Fragrant basmati rice cooked with fresh vegetables and spices.</p>
+      <div class="tags"><span>Veg</span><span>Medium Spicy</span><span>Family Pack</span></div>
+      <div class="bottom"><span>Rating: 4.6 / 5</span><a class="btn" href="#offers">Order</a></div>
+    </div>
+  </div>
+
+  <div class="card" id="breakfast">
+    <div class="pic" style="background-color:#d4ac0d;">BREAKFAST</div>
+    <div class="info">
+      <div class="row"><h3>Masala Dosa</h3><span class="price">Rs. 90</span></div>
+      <p>Crispy golden dosa filled with potato masala, served with chutney.</p>
+      <div class="tags"><span>Veg</span><span>South Indian</span><span>Quick Bite</span></div>
+      <div class="bottom"><span>Rating: 4.5 / 5</span><a class="btn" href="#offers">Order</a></div>
+    </div>
+  </div>
+
+  <div class="card" id="starter">
+    <div class="pic" style="background-color:#16a085;">STARTER</div>
+    <div class="info">
+      <div class="row"><h3>Chole Bhature</h3><span class="price">Rs. 120</span></div>
+      <p>Spicy chickpea curry served with two big fluffy bhature.</p>
+      <div class="tags"><span>Veg</span><span>Punjabi</span><span>Spicy</span></div>
+      <div class="bottom"><span>Rating: 4.7 / 5</span><a class="btn" href="#offers">Order</a></div>
+    </div>
+  </div>
+
+  <div class="card" id="dessert">
+    <div class="pic" style="background-color:#8e44ad;">DESSERT</div>
+    <div class="info">
+      <div class="row"><h3>Gulab Jamun</h3><span class="price">Rs. 60</span></div>
+      <p>Soft milk dumplings soaked in warm sugar syrup, 2 pieces per plate.</p>
+      <div class="tags"><span>Sweet</span><span>Hot Serve</span><span>Festival Special</span></div>
+      <div class="bottom"><span>Rating: 4.9 / 5</span><a class="btn" href="#offers">Order</a></div>
+    </div>
+  </div>
+
+  <div class="card" id="drinks">
+    <div class="pic" style="background-color:#2980b9;">DRINKS</div>
+    <div class="info">
+      <div class="row"><h3>Mango Lassi</h3><span class="price">Rs. 70</span></div>
+      <p>Thick and chilled yogurt drink blended with sweet mango pulp.</p>
+      <div class="tags"><span>Cold</span><span>Sweet</span><span>Summer Special</span></div>
+      <div class="bottom"><span>Rating: 4.4 / 5</span><a class="btn" href="#offers">Order</a></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div><p>Open Hours</p><p>Mon to Sun: 10 AM to 11 PM</p></div>
+  <div id="contact"><p>Contact Us</p><p>Phone: 98765 43210</p></div>
+  <div id="offers"><p>Today's Offer</p><p>10% off on orders above Rs. 500</p></div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,8 @@
+PRACTICAL 3
+AIM:
+To build a department webpage using semantic HTML5 elements such as header, nav, section, article, aside and footer.
+
+OBJECTIVES:
+1. To understand the purpose of semantic HTML5 elements.
+2. To structure a webpage into meaningful parts.
+3. To improve readability and organisation of page content.

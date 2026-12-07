@@ -1,0 +1,9 @@
+PRACTICAL 5
+AIM:
+To create a college event webpage incorporating images, audio and video using appropriate HTML5 elements and attributes.
+
+OBJECTIVES:
+1. To insert images using the img tag and its attributes.
+2. To embed audio using the audio tag with controls.
+3. To embed video using the video tag with controls and poster.
+4. To combine multimedia with text content on one page.

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Experiment 13 - Product and Service Cards</title>
+<style>
+  /* Box-sizing: width and height include padding and border */
+  * { box-sizing: border-box; }
+
+  /* ---------- SCREEN VIEW (full width + scrollbar) ---------- */
+  html { overflow-y: scroll; }          /* always show the scrollbar */
+  body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    font-family: Arial, sans-serif;
+    background-color: #eef2f7;
+  }
+
+  /* Colored scrollbar (Chrome / Edge) */
+  ::-webkit-scrollbar { width: 16px; }
+  ::-webkit-scrollbar-track { background-color: #d6dde8; }
+  ::-webkit-scrollbar-thumb { background-color: #1f3a5f; border: 3px solid #d6dde8; }
+
+  /* Header: width, padding, background */
+  .header {
+    width: 100%;
+    padding: 10mm;
+    background-color: #1f3a5f;
+    color: white;
+    text-align: center;
+    
+  }
+  .header h1 { margin: 0 0 3mm 0; font-size: 36px; }
+  .header p  { margin: 0; font-size: 18px; }
+
+  /* Intro box: border and padding */
+  .intro {
+    width: 100%;
+    padding: 6mm 10mm;
+    background-color: #ffd966;
+    border-bottom: 4px solid #c9a227;
+    text-align: center;
+    font-size: 17px;
+  }
+  .intro p { margin: 0; }
+
+  /* Container for the 6 cards */
+  .container { width: 100%; overflow: hidden; }
+
+  /* Card: width, height, margin, border, background */
+  .card {
+    float: left;
+    width: 31%;
+    height: 112mm;
+    margin: 3mm 1%;
+    border: 3px solid #1f3a5f;
+    background-color: white;
+    overflow: hidden;
+  }
+  .card h3 {
+    margin: 0;
+    padding: 4mm 3mm;
+    background-color: #1f3a5f;
+    color: white;
+    text-align: center;
+    font-size: 19px;
+  }
+
+  /* Picture area of each card */
+  .pic {
+    height: 32mm;
+    padding-top: 10mm;
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+  }
+
+  /* Text area of each card */
+  .info { padding: 4mm; font-size: 15px; }
+  .info p { margin: 0 0 2mm 0; }
+  .info ul { margin: 0 0 2mm 0; padding-left: 6mm; }
+  .info li { margin-bottom: 1mm; }
+
+  /* Price and button */
+  .price { font-size: 20px; font-weight: bold; color: #c0392b; }
+  .btn {
+    margin-top: 2mm;
+    padding: 2mm;
+    background-color: #27ae60;
+    border: 2px solid #1e8449;
+    color: white;
+    text-align: center;
+    font-weight: bold;
+  }
+
+  /* Footer */
+  .footer {
+    clear: both;
+    width: 100%;
+    padding: 6mm 10mm;
+    background-color: #1f3a5f;
+    color: white;
+    text-align: center;
+    font-size: 15px;
+  }
+  .footer p { margin: 0 0 2mm 0; }
+
+  /* ---------- PRINT VIEW (everything on one A4 page) ---------- */
+  @media print {
+    @page { size: A4; margin: 0; }
+    html, body {
+      width: 210mm;
+      height: 297mm;
+      overflow: hidden;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .header { height: 27mm; padding: 8mm; }
+    .header h1 { font-size: 30px; }
+    .header p { font-size: 15px; }
+    .intro { height: 22mm; padding: 5mm 8mm; font-size: 14px; }
+    .container { height: 210mm; }
+    .card { height: 101mm; margin: 2mm 1%; }
+    .card h3 { height: 14mm; font-size: 16px; }
+    .pic { height: 30mm; padding-top: 9mm; font-size: 17px; }
+    .info { padding: 3mm; font-size: 12px; }
+    .info ul { padding-left: 5mm; }
+    .price { font-size: 17px; }
+    .footer { height: 27mm; padding: 5mm 8mm; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>SmartMart Product and Service Cards</h1>
+  
+</div>
+
+<div class="intro">
+  <p>Welcome to SmartMart! Choose from our best-selling products and most popular services.
+  Every card below has the same size, border, margin and padding.</p>
+</div>
+
+<div class="container">
+
+  <div class="card">
+    <h3>Wireless Headphones</h3>
+    <div class="pic" style="background-color:#2980b9;">PRODUCT</div>
+    <div class="info">
+      <p>Clear sound with deep bass for music and calls.</p>
+      <ul><li>20 hours battery</li><li>Bluetooth 5.0</li><li>1 year warranty</li></ul>
+      <p class="price">Rs. 1,999</p>
+      <div class="btn">Buy Now</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Smart Watch</h3>
+    <div class="pic" style="background-color:#8e44ad;">PRODUCT</div>
+    <div class="info">
+      <p>Track steps, sleep and heart rate every day.</p>
+      <ul><li>Water resistant</li><li>7 days battery</li><li>Call alerts</li></ul>
+      <p class="price">Rs. 2,499</p>
+      <div class="btn">Buy Now</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Laptop Bag</h3>
+    <div class="pic" style="background-color:#d35400;">PRODUCT</div>
+    <div class="info">
+      <p>Strong and light bag for students and office use.</p>
+      <ul><li>Fits 15 inch laptop</li><li>Waterproof cloth</li><li>3 big pockets</li></ul>
+      <p class="price">Rs. 799</p>
+      <div class="btn">Buy Now</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Web Design Service</h3>
+    <div class="pic" style="background-color:#16a085;">SERVICE</div>
+    <div class="info">
+      <p>Modern and responsive websites for your business.</p>
+      <ul><li>5 pages included</li><li>Mobile friendly</li><li>Free support</li></ul>
+      <p class="price">Rs. 9,999</p>
+      <div class="btn">Book Now</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Computer Repair</h3>
+    <div class="pic" style="background-color:#c0392b;">SERVICE</div>
+    <div class="info">
+      <p>Quick repair for laptops and desktop computers.</p>
+      <ul><li>Free checkup</li><li>Same day repair</li><li>30 days guarantee</li></ul>
+      <p class="price">Rs. 499</p>
+      <div class="btn">Book Now</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Online Tutoring</h3>
+    <div class="pic" style="background-color:#2c3e50;">SERVICE</div>
+    <div class="info">
+      <p>Live classes with expert teachers at home.</p>
+      <ul><li>One to one class</li><li>Flexible timing</li><li>Doubt solving</li></ul>
+      <p class="price">Rs. 1,499</p>
+      <div class="btn">Book Now</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <p>Contact: support@smartmart.com | Phone: 98765 43210</p>
+  <p>Open Monday to Saturday, 9 AM to 8 PM | &copy; 2026 SmartMart</p>
+</div>
+
+</body>
+</html>

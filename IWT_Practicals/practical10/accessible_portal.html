@@ -1,0 +1,177 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accessible College Student Portal</title>
+</head>
+<!-- No DOCTYPE: quirks mode lets the table height="100%" fill the page -->
+<body topmargin="0" leftmargin="0" bgcolor="#E3F2FD">
+
+<table role="presentation" width="100%" height="100%" border="1" cellspacing="0" cellpadding="4" bgcolor="#FFFFFF">
+
+  <!-- HEADER -->
+  <tr>
+    <td colspan="2" align="center" bgcolor="#BBDEFB">
+      <header>
+        <a href="#main" accesskey="s" title="Skip to main content (Alt+S)">Skip to main content</a>
+        <h3>College Student Portal - Accessible Version</h3>
+        Department of <abbr title="Computer Science and Engineering">CSE</abbr> | Academic Year 2026-27 | Semester 5
+      </header>
+    </td>
+  </tr>
+
+  <!-- NAVIGATION: accesskey = keyboard shortcut (Alt+key) -->
+  <tr>
+    <td colspan="2" align="center" bgcolor="#E3F2FD">
+      <nav aria-label="Main menu">
+        <a href="#main" accesskey="h">Home</a> |
+        <a href="#timetable" accesskey="t">Timetable</a> |
+        <a href="#notices" accesskey="n">Notices</a> |
+        <a href="#login" accesskey="l">Login</a> |
+        <a href="#feedback" accesskey="f">Feedback</a>
+      </nav>
+    </td>
+  </tr>
+
+  <!-- ROW 1: Welcome | Login -->
+  <tr valign="top">
+    <td width="60%">
+      <main id="main">
+        <h4>Welcome to Your Portal</h4>
+        <!-- alt text describes the image for screen readers -->
+        <img width="150" height="45" alt="Banner: Student Portal" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 90'%3E%3Crect width='300' height='90' fill='%23065f46'/%3E%3Ctext x='150' y='55' font-size='26' text-anchor='middle' fill='white' font-family='Arial'%3EStudent Portal%3C/text%3E%3C/svg%3E">
+        <p>Check classes, read notices and submit feedback. Press Tab to move between links, fields and buttons.<br>
+        Your next class today is Web Technologies at 9:00 AM in Room A-101.</p>
+        <button type="button">My Courses</button>
+        <button type="button">Attendance</button>
+        <button type="button">Results</button>
+        <button type="button">Library</button>
+        <button type="button">Fee Payment</button>
+      </main>
+    </td>
+    <td width="40%">
+      <aside id="login">
+        <form>
+          <fieldset>
+            <legend>Student Login</legend>
+            <!-- label for="id" connects the label to its input -->
+            <label for="roll">Roll Number</label><br>
+            <input type="text" id="roll" placeholder="e.g. 2026CSE101" required><br>
+            <label for="pass">Password</label><br>
+            <input type="password" id="pass" required><br><br>
+            <button type="submit">Login</button>
+          </fieldset>
+        </form>
+      </aside>
+    </td>
+  </tr>
+
+  <!-- ROW 2: Timetable | Feedback -->
+  <tr valign="top">
+    <td>
+      <section id="timetable">
+        <h4>Today's Timetable</h4>
+        <table width="100%" border="1" cellspacing="0" cellpadding="2">
+          <caption>Classes scheduled for today</caption>
+          <tr bgcolor="#BBDEFB"><th scope="col">Time</th><th scope="col">Subject</th><th scope="col">Room</th></tr>
+          <tr><td>9:00 - 10:00</td><td>Web Technologies</td><td>A-101</td></tr>
+          <tr><td>10:00 - 11:00</td><td>Data Structures</td><td>A-102</td></tr>
+          <tr><td>11:15 - 12:15</td><td>Database Systems</td><td>B-201</td></tr>
+          <tr><td>1:00 - 3:00</td><td>HTML5 Lab</td><td>Lab 3</td></tr>
+          <tr><td>3:15 - 4:15</td><td>Computer Networks</td><td>B-202</td></tr>
+        </table>
+      </section>
+    </td>
+    <td>
+      <aside id="feedback">
+        <form>
+          <fieldset>
+            <legend>Course Feedback</legend>
+            <label for="course">Course</label><br>
+            <select id="course">
+              <option>Web Technologies</option>
+              <option>Data Structures</option>
+              <option>Database Systems</option>
+            </select><br>
+            <label for="rating">Rating</label><br>
+            <select id="rating">
+              <option>Excellent</option>
+              <option>Good</option>
+              <option>Average</option>
+            </select><br>
+            <label for="comments">Comments</label><br>
+            <textarea id="comments" rows="3" cols="28" placeholder="Write your feedback"></textarea><br>
+            <button type="submit">Submit Feedback</button>
+          </fieldset>
+        </form>
+      </aside>
+    </td>
+  </tr>
+
+  <!-- ROW 3: Notices | Status messages -->
+  <tr valign="top">
+    <td>
+      <section id="notices">
+        <h4>Notice Board</h4>
+        <ul>
+          <li>Mid-term examinations begin on 2 November.</li>
+          <li>Last date for fee payment is 30 October.</li>
+          <li>Register for the Tech Fest before 25 October.</li>
+          <li>Library will remain closed on Sunday.</li>
+        </ul>
+      </section>
+    </td>
+    <td>
+      <aside>
+        <h4>Status Messages</h4>
+        <!-- role="status" and role="alert" are read aloud by screen readers -->
+        <p role="status">Success: Your attendance is 92%, above the required 75%.</p>
+        <p role="status">Warning: Library book is due in 2 days.</p>
+        <p role="alert">Error: Exam form not submitted. Please complete it today.</p>
+      </aside>
+    </td>
+  </tr>
+
+  <!-- ROW 4: Calendar | Accessibility features -->
+  <tr valign="top">
+    <td>
+      <section>
+        <h4>Academic Calendar</h4>
+        <table width="100%" border="1" cellspacing="0" cellpadding="2">
+          <caption>Important academic dates</caption>
+          <tr bgcolor="#BBDEFB"><th scope="col">Event</th><th scope="col">Date</th><th scope="col">Status</th></tr>
+          <tr><td>Mid-term Exams</td><td>2 - 9 Nov</td><td>Upcoming</td></tr>
+          <tr><td>Tech Fest</td><td>20 Nov</td><td>Registration open</td></tr>
+          <tr><td>Project Submission</td><td>10 Jan</td><td>Pending</td></tr>
+          <tr><td>Final Exams</td><td>25 Jan</td><td>Scheduled</td></tr>
+        </table>
+      </section>
+    </td>
+    <td>
+      <aside>
+        <h4>Accessibility Features</h4>
+        <ul>
+          <li>Skip link and Alt+key shortcuts</li>
+          <li>Labels on every field</li>
+          <li>Alt text on all images</li>
+          <li>Table captions and headers</li>
+          <li>Status and alert messages</li>
+        </ul>
+        <a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility">Accessibility Guide</a>
+      </aside>
+    </td>
+  </tr>
+
+  <!-- FOOTER -->
+  <tr>
+    <td colspan="2" align="center" bgcolor="#BBDEFB">
+      <footer>
+        &copy; 2026 Department of CSE | help@college.edu | <a href="#main" accesskey="b">Back to top</a>
+      </footer>
+    </td>
+  </tr>
+
+</table>
+
+</body>
+</html>

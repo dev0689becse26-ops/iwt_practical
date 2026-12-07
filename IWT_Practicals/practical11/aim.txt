@@ -1,0 +1,9 @@
+PRACTICAL 11
+AIM:
+To create a webpage and style it using inline, internal and external CSS, demonstrating selectors, colors, units, typography and basic text styling.
+
+OBJECTIVES:
+1. To understand the three ways of applying CSS.
+2. To use selectors, colors and units (px, %, em, mm).
+3. To apply typography and text styling.
+4. To separate content from presentation.

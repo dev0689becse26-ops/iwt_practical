@@ -1,0 +1,42 @@
+/* EXTERNAL CSS - Experiment 11 */
+
+/* Print on A4 paper with no margin */
+@page { size: A4; margin: 0; }
+
+/* Universal selector: remove default spacing */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { background: #1a237e; }
+body { font-family: Georgia, serif; font-size: 14px; line-height: 1.5; }
+
+/* Element selectors */
+header { height: 32mm; padding-top: 6mm; background: #1a237e; color: white; text-align: center; }
+h1 { font-size: 32px; text-transform: uppercase; letter-spacing: 3px; }
+nav { height: 10mm; background: rgb(255, 152, 0); }
+nav ul { list-style: none; }
+nav li { float: left; width: 25%; text-align: center; line-height: 10mm; }
+nav a { color: black; font-weight: bold; text-decoration: none; }
+main { height: 225mm; }
+section { padding: 4mm; border-right: 2px solid #1a237e; border-bottom: 2px solid #1a237e; overflow: hidden; }
+h2 { font-size: 1.2em; color: #1a237e; border-bottom: 2px solid hsl(36, 100%, 50%); margin-bottom: 6px; }
+h3 { font-size: 15px; color: #b71c1c; margin: 4px 0; }
+p { margin-bottom: 5px; }
+table { width: 100%; border-collapse: collapse; margin-bottom: 6px; }
+th { background: #c5cae9; }
+blockquote { border-left: 4px solid orange; padding: 5px 10px; margin-bottom: 6px; font-style: italic; }
+address { font-style: normal; }
+footer { height: 29mm; padding-top: 8mm; background: #1a237e; color: white; text-align: center; }
+
+/* Group selectors */
+ul, ol { margin-left: 22px; margin-bottom: 5px; }
+th, td { border: 1px solid black; padding: 4px; text-align: left; }
+
+/* Class selectors */
+.col { float: left; width: 50%; height: 225mm; }
+.half { height: 50%; }
+.quarter { height: 25%; }
+.banner { display: block; width: 100%; height: 60px; margin-bottom: 6px; }
+
+/* Pseudo-class selectors */
+nav a:hover { text-decoration: underline; }
+.col:last-child section { border-right: none; }

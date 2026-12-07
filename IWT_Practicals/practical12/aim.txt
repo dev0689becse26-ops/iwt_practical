@@ -1,0 +1,8 @@
+PRACTICAL 12
+AIM:
+To create a student profile webpage demonstrating element, class, ID, attribute and combined selectors along with specificity and inheritance.
+
+OBJECTIVES:
+1. To use different types of CSS selectors.
+2. To understand how specificity decides which style is applied.
+3. To understand how inheritance passes styles to child elements.

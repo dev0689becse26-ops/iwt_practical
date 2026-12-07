@@ -1,0 +1,8 @@
+PRACTICAL 1
+AIM:
+To explain Client-Server architecture and observe HTTP requests and responses using Browser Developer Tools.
+
+OBJECTIVES:
+1. To understand how a client (browser) and a server communicate.
+2. To learn the structure of an HTTP request and response.
+3. To use the Network tab of Browser Developer Tools to inspect methods, status codes and headers.

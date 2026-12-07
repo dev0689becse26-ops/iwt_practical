@@ -1,0 +1,8 @@
+PRACTICAL 14
+AIM:
+To develop a responsive food menu or product catalogue using CSS Flexbox for alignment, spacing, direction, wrapping and sizing.
+
+OBJECTIVES:
+1. To create flexible layouts using display: flex.
+2. To control direction, wrapping, alignment and spacing of items.
+3. To size items using flex-grow, flex-shrink and flex-basis.

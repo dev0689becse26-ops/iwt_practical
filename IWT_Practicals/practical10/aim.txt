@@ -1,0 +1,9 @@
+PRACTICAL 10
+AIM:
+To improve the college/student webpage by implementing semantic HTML elements, meaningful labels, alternative text for images, accessible form controls and keyboard-friendly navigation.
+
+OBJECTIVES:
+1. To make the webpage usable by a wider range of users.
+2. To add labels and alternative text for forms and images.
+3. To support keyboard navigation.
+4. To follow basic web accessibility practices.

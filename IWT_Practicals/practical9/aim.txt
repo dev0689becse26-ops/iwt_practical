@@ -1,0 +1,9 @@
+PRACTICAL 9
+AIM:
+To create a college/student portal webpage with a well-organised navigation menu, clearly structured content sections, buttons, forms and feedback messages, applying basic UI/UX principles.
+
+OBJECTIVES:
+1. To design an intuitive and consistent interface.
+2. To create clear navigation and content sections.
+3. To provide buttons, forms and feedback messages for users.
+4. To apply basic UI/UX principles.

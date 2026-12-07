@@ -1,0 +1,173 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title> Registration Form Validation by dev kumar aggarwal</title>
+</head>
+<body topmargin="0" leftmargin="0" marginheight="0" marginwidth="0">
+
+<form action="#" method="post">
+
+<!-- Layout frame only: one table fills the page (needs quirks mode: no DOCTYPE) -->
+<table width="100%" height="100%" border="1" rules="groups" cellspacing="0" cellpadding="4">
+  <colgroup><col width="18%"><col width="32%"></colgroup>
+  <colgroup><col width="18%"><col width="32%"></colgroup>
+
+  <!-- TITLE : square image box on left, heading on right -->
+  <tbody>
+  <tr>
+    <td colspan="4">
+      <table width="100%" border="0" cellspacing="0" cellpadding="2">
+        <tr>
+          <td width="30%" align="center" valign="top">
+            <img src="WhatsApp Image 2026-10-19 at 3.50.00 AM.jpeg" width="120" height="120" alt="University Logo">
+          </td>
+          <td width="70%" align="center" valign="top">
+            <h1>CHITKARA UNIVERSITY - Registration with Validation</h1>
+            <p>Student Admission Form 2026-27. The browser checks every field before submitting. Move the mouse over a field to read its rule.</p>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  </tbody>
+
+  <!-- RULES -->
+  <tbody>
+  <tr>
+    <td colspan="4">
+      <ul>
+        <li>Name: letters only, 3 to 40 characters. Mobile: 10 digits starting with 6 to 9.</li>
+        <li>Password: minimum 8 characters, with a digit. Age: 17 to 30. Percentage: 40 to 100.</li>
+        <li>Roll number format: 26CSE001. Address: 10 to 150 characters.</li>
+        <li>Father's name and City: letters only. Guardian's mobile: 10 digits starting with 6 to 9. Pincode: 6 digits.</li>
+      </ul>
+    </td>
+  </tr>
+  </tbody>
+
+  <!-- NAME | ROLL -->
+  <tbody>
+  <tr>
+    <td width="18%"><label for="fullname">Full Name *</label></td>
+    <td width="32%"><input type="text" id="fullname" name="fullname" pattern="[A-Za-z ]+" minlength="3" maxlength="40" title="Only letters, 3 to 40 characters" placeholder="Enter full name" required></td>
+    <td width="18%"><label for="roll">Roll Number *</label></td>
+    <td width="32%"><input type="text" id="roll" name="roll" pattern="[0-9]{2}[A-Z]{3}[0-9]{3}" title="Format: 26CSE001" placeholder="Example: 26CSE001" required></td>
+  </tr>
+  </tbody>
+
+  <!-- EMAIL | MOBILE -->
+  <tbody>
+  <tr>
+    <td><label for="email">Email ID *</label></td>
+    <td><input type="email" id="email" name="email" maxlength="50" title="Enter a valid email address" placeholder="name@example.com" required></td>
+    <td><label for="mobile">Mobile Number *</label></td>
+    <td><input type="text" id="mobile" name="mobile" pattern="[6-9][0-9]{9}" maxlength="10" title="10 digits starting with 6 to 9" placeholder="10 digit number" required></td>
+  </tr>
+  </tbody>
+
+  <!-- FATHER | GUARDIAN MOBILE -->
+  <tbody>
+  <tr>
+    <td><label for="father">Father's Name *</label></td>
+    <td><input type="text" id="father" name="father" pattern="[A-Za-z ]+" minlength="3" maxlength="40" title="Only letters, 3 to 40 characters" placeholder="Enter father's name" required></td>
+    <td><label for="gmobile">Guardian's Mobile *</label></td>
+    <td><input type="text" id="gmobile" name="gmobile" pattern="[6-9][0-9]{9}" maxlength="10" title="10 digits starting with 6 to 9" placeholder="10 digit number" required></td>
+  </tr>
+  </tbody>
+
+  <!-- CITY | PINCODE -->
+  <tbody>
+  <tr>
+    <td><label for="city">City *</label></td>
+    <td><input type="text" id="city" name="city" pattern="[A-Za-z ]+" minlength="2" maxlength="30" title="Only letters, 2 to 30 characters" placeholder="Enter city" required></td>
+    <td><label for="pin">Pincode *</label></td>
+    <td><input type="text" id="pin" name="pin" pattern="[0-9]{6}" maxlength="6" title="6 digit pincode" placeholder="6 digit pincode" required></td>
+  </tr>
+  </tbody>
+
+  <!-- PASSWORDS -->
+  <tbody>
+  <tr>
+    <td><label for="pass">Create Password *</label></td>
+    <td><input type="password" id="pass" name="pass" pattern="(?=.*[0-9]).{8,}" minlength="8" maxlength="20" title="At least 8 characters with one digit" placeholder="Enter password" required></td>
+    <td><label for="cpass">Confirm Password *</label></td>
+    <td><input type="password" id="cpass" name="cpass" minlength="8" maxlength="20" title="Re-enter the same password" placeholder="Re-enter password" required></td>
+  </tr>
+  </tbody>
+
+  <!-- DOB | AGE -->
+  <tbody>
+  <tr>
+    <td><label for="dob">Date of Birth *</label></td>
+    <td><input type="date" id="dob" name="dob" min="1996-01-01" max="2009-12-31" title="Born between 1996 and 2009" required></td>
+    <td><label for="age">Age *</label></td>
+    <td><input type="number" id="age" name="age" min="17" max="30" title="Age must be 17 to 30" placeholder="17 to 30" required></td>
+  </tr>
+  </tbody>
+
+  <!-- MARKS | GENDER -->
+  <tbody>
+  <tr>
+    <td><label for="marks">12th Percentage *</label></td>
+    <td><input type="number" id="marks" name="marks" min="40" max="100" step="0.01" title="Enter 40 to 100" placeholder="40 to 100" required></td>
+    <td>Gender *</td>
+    <td>
+      <input type="radio" id="male" name="gender" value="male" required><label for="male">Male</label>
+      <input type="radio" id="female" name="gender" value="female"><label for="female">Female</label>
+      <input type="radio" id="other" name="gender" value="other"><label for="other">Other</label>
+    </td>
+  </tr>
+  </tbody>
+
+  <!-- COURSE -->
+  <tbody>
+  <tr>
+    <td><label for="course">Course Applied *</label></td>
+    <td colspan="3">
+      <select id="course" name="course" required>
+        <option value="">Select course</option>
+        <option>B.Tech Computer Science</option>
+        <option>B.Tech Electronics</option>
+        <option>BCA</option>
+        <option>MCA</option>
+      </select>
+    </td>
+  </tr>
+  </tbody>
+
+  <!-- TEXT AREAS -->
+  <tbody>
+  <tr>
+    <td><label for="address">Permanent Address *</label></td>
+    <td><textarea id="address" name="address" rows="4" cols="26" minlength="10" maxlength="150" title="10 to 150 characters" placeholder="House no, street, city, state, pincode" required></textarea></td>
+    <td><label for="feedback">Feedback on Admission Process</label></td>
+    <td><textarea id="feedback" name="feedback" rows="4" cols="26" maxlength="100" title="Maximum 100 characters" placeholder="Optional, maximum 100 characters"></textarea></td>
+  </tr>
+  </tbody>
+
+  <!-- DECLARATION -->
+  <tbody>
+  <tr>
+    <td colspan="4">
+      <input type="checkbox" id="agree" name="agree" required>
+      <label for="agree">I confirm that all the information given above is true and correct.</label>
+    </td>
+  </tr>
+  </tbody>
+
+  <!-- BUTTONS -->
+  <tbody>
+  <tr>
+    <td colspan="4" align="center">
+      <button type="submit">Submit</button>
+      <button type="reset">Reset</button>
+    </td>
+  </tr>
+  </tbody>
+
+</table>
+
+</form>
+
+</body>
+</html>

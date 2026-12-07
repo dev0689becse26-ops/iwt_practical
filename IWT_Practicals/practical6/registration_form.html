@@ -1,0 +1,178 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title> Student Registration Form by dev kumar aggarwal</title>
+</head>
+<body topmargin="0" leftmargin="0" marginheight="0" marginwidth="0">
+
+<form action="#" method="post">
+
+<!-- Layout frame only: one table fills the page (needs quirks mode: no DOCTYPE) -->
+<table width="100%" height="100%" border="1" rules="groups" cellspacing="0" cellpadding="6">
+  <colgroup><col width="18%"><col width="32%"></colgroup>
+  <colgroup><col width="18%"><col width="32%"></colgroup>
+
+  <!-- TITLE : logo on left (40%), heading on right (60%) -->
+  <tbody>
+  <tr>
+    <td colspan="4">
+      <table width="100%" border="0" cellspacing="0" cellpadding="2">
+        <tr>
+          <td width="40%" align="center" valign="middle">
+            <img src="WhatsApp Image 2026-10-19 at 3.50.00 AM.jpeg" width="200" height="184" alt="University Logo">
+          </td>
+          <td width="70%" align="center" valign="middle">
+            <h1>CHITKARA UNIVERSITY - Online Student Registration</h1>
+            <h3>Admission Form 2026-27</h3>
+            <p>Please fill in all details carefully. Fields marked with * are compulsory.</p>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  </tbody>
+
+  <!-- TEXT FIELDS -->
+  <tbody>
+  <tr>
+    <td width="18%">Full Name *</td>
+    <td width="32%"><input type="text" id="fullname" name="fullname" placeholder="Enter full name"></td>
+    <td width="18%">Father's Name *</td>
+    <td width="32%"><input type="text" id="father" name="father" placeholder="Enter father's name"></td>
+  </tr>
+  </tbody>
+  <tbody>
+  <tr>
+    <td>Email ID *</td>
+    <td><input type="text" id="email" name="email" placeholder="name@example.com"></td>
+    <td>Mobile Number *</td>
+    <td><input type="text" id="mobile" name="mobile" placeholder="10 digit number"></td>
+  </tr>
+  </tbody>
+
+  <!-- EXTRA INFORMATION -->
+  <tbody>
+  <tr>
+    <td>Date of Birth *</td>
+    <td><input type="text" id="dob" name="dob" placeholder="DD/MM/YYYY"></td>
+    <td>12th Percentage *</td>
+    <td><input type="text" id="percent" name="percent" placeholder="Enter percentage"></td>
+  </tr>
+  </tbody>
+
+  <!-- MORE INFORMATION -->
+  <tbody>
+  <tr>
+    <td>Nationality *</td>
+    <td><input type="text" id="nation" name="nation" placeholder="Enter nationality"></td>
+    <td>Guardian's Mobile *</td>
+    <td><input type="text" id="gmobile" name="gmobile" placeholder="10 digit number"></td>
+  </tr>
+  </tbody>
+
+  <!-- CATEGORY AND BLOOD GROUP -->
+  <tbody>
+  <tr>
+    <td>Category *</td>
+    <td>
+      <select id="category" name="category">
+        <option>Select category</option>
+        <option>General</option>
+        <option>OBC</option>
+        <option>SC</option>
+        <option>ST</option>
+      </select>
+    </td>
+    <td>Blood Group *</td>
+    <td><input type="text" id="blood" name="blood" placeholder="e.g. B+"></td>
+  </tr>
+  </tbody>
+
+  <!-- PASSWORD FIELDS -->
+  <tbody>
+  <tr>
+    <td>Create Password *</td>
+    <td><input type="password" id="pass" name="pass" placeholder="Enter password"></td>
+    <td>Confirm Password *</td>
+    <td><input type="password" id="cpass" name="cpass" placeholder="Re-enter password"></td>
+  </tr>
+  </tbody>
+
+  <!-- RADIO BUTTONS | CHECKBOXES -->
+  <tbody>
+  <tr>
+    <td>Gender *</td>
+    <td>
+      <input type="radio" id="male" name="gender" value="male" checked>Male
+      <input type="radio" id="female" name="gender" value="female">Female
+      <input type="radio" id="other" name="gender" value="other">Other
+    </td>
+    <td>Hobbies</td>
+    <td>
+      <input type="checkbox" id="music" name="hobby" value="music">Music
+      <input type="checkbox" id="sports" name="hobby" value="sports">Sports
+      <input type="checkbox" id="reading" name="hobby" value="reading">Reading
+    </td>
+  </tr>
+  </tbody>
+
+  <!-- DROPDOWN LISTS -->
+  <tbody>
+  <tr>
+    <td>Course Applied *</td>
+    <td>
+      <select id="course" name="course">
+        <option>Select course</option>
+        <option>B.Tech Computer Science</option>
+        <option>B.Tech Electronics</option>
+        <option>BCA</option>
+        <option>MCA</option>
+      </select>
+    </td>
+    <td>Year of Admission *</td>
+    <td>
+      <select id="year" name="year">
+        <option>Select year</option>
+        <option>First Year</option>
+        <option>Second Year (Lateral)</option>
+      </select>
+    </td>
+  </tr>
+  </tbody>
+
+  <!-- TEXT AREAS -->
+  <tbody>
+  <tr>
+    <td>Permanent Address *</td>
+    <td><textarea id="address" name="address" rows="5" cols="24" placeholder="House no, street, city, state, pincode"></textarea></td>
+    <td>Skills and Achievements</td>
+    <td><textarea id="skills" name="skills" rows="5" cols="24" placeholder="Write your skills, awards or certificates"></textarea></td>
+  </tr>
+  </tbody>
+
+  <!-- DECLARATION -->
+  <tbody>
+  <tr>
+    <td colspan="4">
+      <input type="checkbox" id="agree" name="agree">
+      I confirm that all the information given above is true and correct.
+    </td>
+  </tr>
+  </tbody>
+
+  <!-- BUTTONS -->
+  <tbody>
+  <tr>
+    <td colspan="4" align="center">
+      <button type="submit">Register</button>
+      <button type="reset">Reset</button>
+    </td>
+  </tr>
+  </tbody>
+
+</table>
+
+</form>
+
+</body>
+</html>

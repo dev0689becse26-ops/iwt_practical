@@ -1,0 +1,8 @@
+PRACTICAL 6
+AIM:
+To create an HTML5 student registration form using text fields, password fields, radio buttons, checkboxes, dropdown lists, text areas and buttons.
+
+OBJECTIVES:
+1. To collect user data using different form controls.
+2. To group and label form fields properly.
+3. To use submit and reset buttons.

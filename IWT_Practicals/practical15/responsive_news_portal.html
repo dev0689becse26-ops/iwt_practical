@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Viewport meta tag: makes the page fit mobile screens -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Times - News Portal</title>
+
+  <style>
+    /* ---------- Basic setup ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;      /* padding stays inside the width */
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      font-weight: 600;            /* font-weight: 600 = semi-bold text everywhere */
+      background-color: #eeeeee;
+      height: 100vh;               /* page height = full screen height (vh) */
+      display: flex;
+      flex-direction: column;      /* header, menu, content, footer one below another */
+    }
+
+    /* ---------- Header ---------- */
+    header {
+      background-color: #0b3d91;
+      color: white;
+      text-align: center;
+      padding: 1.2vh 2vw;          /* vh = screen height, vw = screen width */
+    }
+    header h1 { font-size: 3.6vh; font-weight: 900; }   /* 900 = extra bold */
+    header p  { font-size: 1.8vh; }
+
+    /* ---------- Menu ---------- */
+    nav {
+      background-color: #072a66;
+      text-align: center;
+    }
+    nav a {
+      display: inline-block;
+      color: white;
+      text-decoration: none;
+      font-size: 1.8vh;
+      font-weight: 700;            /* 700 = bold */
+      padding: 1vh 2vw;
+    }
+    nav a:hover { background-color: #e63946; }
+
+    /* ---------- Content: news (left) + sidebar (right) ---------- */
+    .container {
+      flex: 1;                     /* takes ALL the remaining height */
+      min-height: 0;               /* stops it from growing past the page */
+      display: flex;               /* news and sidebar side by side */
+      gap: 1.5%;
+      padding: 1.2vh 1.5%;
+    }
+
+    /* Left side: news cards */
+    .news {
+      width: 70%;                  /* % = relative to the parent */
+      display: flex;
+      flex-wrap: wrap;             /* cards go to the next line */
+      gap: 1.2vh 1.5%;
+    }
+
+    .card {
+      flex: 1 1 48%;               /* grow to fill space, two cards per row */
+      background-color: white;
+      border-top: 5px solid #0b3d91;
+      padding: 0.8vh 1vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;     /* text sits in the middle */
+    }
+    .big {
+      flex: 1 1 100%;              /* top story takes the full row */
+      border-top-color: #e63946;
+    }
+
+    .card h2 { font-size: 2.1vh; font-weight: 900; color: #0b3d91; margin-bottom: 0.6vh; }
+    .card p  { font-size: 1.65vh; font-weight: 600; line-height: 1.35; }
+
+    /* Right side: sidebar */
+    .sidebar {
+      width: 28.5%;
+      background-color: white;
+      border-top: 5px solid #2a9d8f;
+      padding: 0.8vh 1vw;
+      display: flex;
+      flex-direction: column;
+    }
+    .sidebar h3 { font-size: 2.4vh; font-weight: 900; color: #2a9d8f; margin-bottom: 0.8vh; }
+    .sidebar ul {
+      flex: 1;                     /* list fills the whole sidebar */
+      display: flex;
+      flex-direction: column;
+      list-style: none;
+    }
+    .sidebar li {
+      flex: 1;                     /* each headline gets equal height */
+      display: flex;
+      align-items: center;         /* text in the middle of its row */
+      font-size: 1.65vh;
+      font-weight: 600;
+      line-height: 1.3;
+      border-bottom: 1px solid #dddddd;
+    }
+    .sidebar li:last-child { border-bottom: none; }
+
+    /* ---------- Footer ---------- */
+    footer {
+      background-color: #072a66;
+      color: white;
+      text-align: center;
+      font-size: 1.6vh;
+      font-weight: 700;
+      padding: 1vh 2vw;
+    }
+
+    /* ---------- Media queries (breakpoints) ---------- */
+
+    /* Tablet and mobile: width 900px or less -> normal scrolling page */
+    @media (max-width: 900px) {
+      body { height: auto; }                    /* page can scroll */
+      .container { flex-direction: column; }    /* news above, sidebar below */
+      .news, .sidebar { width: 100%; }
+      header h1 { font-size: 1.6rem; }          /* rem = relative to root font size */
+      header p, nav a, .card p, .sidebar li, footer { font-size: 1rem; }
+      .card h2, .sidebar h3 { font-size: 1.2rem; }
+      .card, .big { flex: 1 1 100%; padding: 1rem; }
+      .sidebar li { padding: 0.7rem 0; }
+    }
+
+    /* Mobile: width 600px or less */
+    @media (max-width: 600px) {
+      nav a { display: block; }                 /* menu links one below another */
+      header h1 { font-size: 1.3rem; }
+    }
+
+    /* ---------- Print: exactly ONE A4 page ---------- */
+    @page {
+      size: A4;
+      margin: 6mm;
+    }
+
+    @media print {
+      html, body {
+        height: 285mm;                          /* A4 (297mm) minus margins */
+        overflow: hidden;                       /* nothing goes to page 2 */
+      }
+      body { background-color: white; }
+
+      .container { flex-direction: row; padding: 2mm; gap: 2mm; }
+      .news { width: 70%; gap: 2mm; }
+      .sidebar { width: 28.5%; padding: 2mm; }
+      .card { flex: 1 1 48%; padding: 2mm; overflow: hidden; }
+      .big { flex: 1 1 100%; }
+
+      /* text sizes in pt (points) so everything fits on one page */
+      header { padding: 2mm; }
+      header h1 { font-size: 20pt; }
+      header p, nav a { font-size: 9pt; }
+      nav a { padding: 1.5mm 4mm; }
+      .card h2 { font-size: 10pt; margin-bottom: 1mm; }
+      .card p, .sidebar li { font-size: 8.5pt; line-height: 1.25; }
+      .sidebar h3 { font-size: 11pt; }
+      footer { font-size: 8pt; padding: 1.5mm; }
+
+      * {
+        -webkit-print-color-adjust: exact;      /* print background colors */
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header id="top">
+    <h1>THE DAILY TIMES</h1>
+    <p>Your Daily Source of News | Wednesday, 2 December 2026</p>
+  </header>
+
+  <!-- MENU: href="#id" jumps to the element with that id -->
+  <nav>
+    <a href="#top">Home</a>
+    <a href="#india">India</a>
+    <a href="#world">World</a>
+    <a href="#technology">Technology</a>
+    <a href="#sports">Sports</a>
+    <a href="#business">Business</a>
+    <a href="#entertainment">Entertainment</a>
+  </nav>
+
+  <!-- CONTENT -->
+  <div class="container">
+
+    <!-- News cards -->
+    <div class="news">
+
+      <div class="card big" id="india">
+        <h2>BREAKING: New Smart City Project Launched Across Five States</h2>
+        <p>The government has announced a major smart city mission that will bring high-speed internet, solar-powered street lights, CCTV safety systems, and digital public services to more than fifty towns. The first phase will be completed within eighteen months and will create thousands of new jobs for young engineers, technicians, and construction workers. Officials said that every town will get a free public Wi-Fi zone, a digital health centre, and a smart waste management system. Experts say the project will improve daily life, reduce traffic and pollution, and make government services faster for millions of citizens.</p>
+      </div>
+
+      <div class="card" id="technology">
+        <h2>Technology: AI Tools Enter Classrooms</h2>
+        <p>Schools and colleges are using artificial intelligence tools to help students learn coding, languages, and mathematics at their own speed. Teachers say it saves time on checking homework and helps weaker students get extra practice. Experts advise students to use AI for learning and not for copying answers, and many institutions have started short training sessions for teachers.</p>
+      </div>
+
+      <div class="card" id="sports">
+        <h2>Sports: National Team Wins Final</h2>
+        <p>The national team won the final match by three wickets in the last over, finishing the tournament unbeaten. The captain scored a brilliant half-century and was named player of the match. Thousands of fans celebrated in the streets with flags and fireworks, and the team will receive a cash prize and a grand welcome at the airport tomorrow.</p>
+      </div>
+
+      <div class="card" id="business">
+        <h2>Business: Stock Market Reaches New High</h2>
+        <p>Markets closed at a record level today, led by strong gains in banking, information technology, and automobile shares. Investors are confident because of steady economic growth, falling inflation, and rising exports. Experts expect the growth to continue next quarter but advise small investors to invest carefully and for the long term.</p>
+      </div>
+
+      <div class="card" id="world">
+        <h2>World: Countries Agree on Climate Plan</h2>
+        <p>Leaders from over one hundred nations signed an agreement to cut carbon emissions and use more clean energy such as solar, wind, and hydrogen power over the next ten years. Richer countries promised financial help for developing nations to build green power plants. Scientists welcomed the deal, but said the promises must be followed with quick action.</p>
+      </div>
+
+      <div class="card">
+        <h2>Health: Free Health Camps for Villages</h2>
+        <p>Mobile medical units will visit more than two hundred villages offering free check-ups, blood tests, vaccinations, and medicines. Doctors will also give advice on healthy food, clean drinking water, and exercise. Families are urged to take part, and people above sixty years of age will get special care and free eye tests.</p>
+      </div>
+
+      <div class="card" id="entertainment">
+        <h2>Entertainment: Film Festival Opens</h2>
+        <p>The annual film festival started in Mumbai and will show more than two hundred films from around the world, including many by first-time directors. The week-long event also has workshops on acting, music, and film editing for students. Tickets are available online at low prices, and the best film will receive a gold trophy on the final day.</p>
+      </div>
+
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <h3>Latest Headlines</h3>
+      <ul>
+        <li>Weather: Heavy rain is expected in coastal regions this weekend. Fishermen are advised not to go to sea.</li>
+        <li>Railways introduce a new high-speed train on the southern route, cutting travel time by two hours.</li>
+        <li>Students win the national robotics contest with a solar-powered robot that cleans classrooms.</li>
+        <li>Petrol and diesel prices remain unchanged for the third week in a row across all major cities.</li>
+        <li>New metro line to open next month and will reduce travel time across the city by half.</li>
+        <li>Farmers use mobile apps to check daily crop prices and weather updates before selling.</li>
+        <li>City library launches free online courses in coding, English, and career skills for everyone.</li>
+        <li>Startup builds affordable electric scooters with a long battery life and low running cost.</li>
+        <li>Cyber safety week begins this Monday. Learn how to create strong passwords and avoid fake links.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2026 The Daily Times | About Us | Contact | Privacy Policy</p>
+  </footer>
+
+</body>
+</html>

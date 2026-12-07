@@ -1,0 +1,9 @@
+PRACTICAL 2
+AIM:
+To create a basic HTML5 webpage for a personal profile demonstrating the HTML5 document structure, headings, paragraphs, text formatting, comments and hyperlinks.
+
+OBJECTIVES:
+1. To understand the basic structure of an HTML5 document.
+2. To use headings and paragraphs to organise content.
+3. To apply text formatting tags such as bold, italic, mark, sub and sup.
+4. To add comments and hyperlinks to a webpage.
