@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experiment 20 - Corrected College Website</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;min-height:100vh;font:10.5pt/1.5 Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{display:flex;flex-direction:column;background:#e8eaf6;color:#1a1a2e}
+header{background:#1a237e;color:#fff;text-align:center;padding:5mm}
+header h1{font-size:21pt}
+header p{color:#ffd54f;margin-top:1mm}
+nav{background:#283593;border-top:.4mm solid #ffd54f;border-bottom:.4mm solid #ffd54f}
+nav ul{display:flex;list-style:none}
+nav li{flex:1;text-align:center}
+nav li+li{border-left:.3mm solid #5c6bc0}
+nav a{display:block;padding:2.5mm;color:#fff;text-decoration:none;font-weight:bold}
+nav a:hover{background:#ffd54f;color:#1a237e}
+main{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:auto}
+section{padding:3.5mm 5mm;border:.3mm solid #9fa8da}
+#about,.a{background:#e8eaf6}#courses,.b{background:#fff8e1}#events,.d{background:#e8f5e9}#contact,.e{background:#fce4ec}.c{background:#e3f2fd}
+.w{grid-column:1/-1}
+h2{color:#1a237e;font-size:12pt;border-bottom:.5mm solid #ffd54f;padding-bottom:.8mm;margin-bottom:1.8mm}
+p{margin-bottom:1.5mm}
+ul{margin-left:5mm}
+img{width:38mm;height:19mm;border-radius:2mm;float:right;margin:0 0 1mm 3mm}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:.92em}
+th,td{border:.3mm solid #7986cb;padding:.9mm 1.8mm;text-align:left}
+th{background:#1a237e;color:#fff}
+tr:nth-child(even) td{background:#f3f4fb}
+pre{background:#0d1117;color:#7ee787;padding:2mm;border-radius:1.5mm;font:8pt/1.4 Consolas,monospace;white-space:pre-wrap}
+.bad{color:#ff7b72}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+footer{background:#1a237e;color:#fff;text-align:center;padding:3mm;font-size:9pt}
+footer a{color:#ffd54f}
+@media(max-width:700px){main,.two{grid-template-columns:1fr}}
+@media print{
+ html,body{width:210mm;height:296.8mm;min-height:0;overflow:hidden;font-size:7.8pt;line-height:1.35}
+ header{padding:4mm}header h1{font-size:19pt}
+ nav a{padding:2mm}
+ main{min-height:0;grid-template-columns:1fr 1fr;grid-auto-rows:auto}
+ section{padding:2.5mm 4mm}
+ pre{font-size:7.5pt;padding:1.5mm}
+}
+</style>
+</head>
+<body>
+<header><h1>ABC College of Engineering</h1><p> Corrected website: errors found with Developer Tools and fixed</p></header>
+<nav><ul><li><a href="#about">About</a></li><li><a href="#courses">Courses</a></li><li><a href="#events">Events</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+<main>
+<section id="about"><h2>1. About Us</h2>
+ <img alt="College building" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='100'><rect width='200' height='100' fill='%231a237e'/><rect x='50' y='35' width='100' height='55' fill='%23fff'/></svg>">
+ <p>Established in 1998, the college offers quality technical education with modern laboratories, experienced faculty and strong placement support.</p>
+ <ul><li>Over 3000 students and 150 faculty members</li><li>NAAC accredited, AICTE approved</li><li>Wi-Fi campus with digital library</li><li>Active coding, robotics and music clubs</li></ul></section>
+<section id="courses"><h2>2. Courses</h2>
+ <table><tr><th>Programme</th><th>Duration</th><th>Seats</th></tr><tr><td>B.Tech Computer Science</td><td>4 Years</td><td>120</td></tr><tr><td>B.Tech Electronics</td><td>4 Years</td><td>60</td></tr><tr><td>B.Tech Mechanical</td><td>4 Years</td><td>60</td></tr><tr><td>MCA</td><td>2 Years</td><td>40</td></tr><tr><td>MBA</td><td>2 Years</td><td>60</td></tr></table></section>
+<section id="events"><h2>3. Events</h2>
+ <p>Tech Fest, Annual Sports Meet, Hackathon and Cultural Night are held every year.</p>
+ <ul><li>Tech Fest: February</li><li>Sports Meet: March</li><li>Hackathon: September</li><li>Cultural Night: November</li></ul>
+ <p><a href="#contact">Register now</a></p></section>
+<section id="contact"><h2>4. Contact</h2>
+ <p><b>Email:</b> info@abccollege.edu<br><b>Phone:</b> +91 98765 43210<br><b>Address:</b> Ambala, Haryana<br><b>Office hours:</b> 9:00 AM to 4:00 PM<br><b>Website:</b> www.abccollege.edu</p>
+ <p>Admission helpline is open Monday to Saturday.</p></section>
+<section class="c w"><h2>5. Errors Found (Developer Tools) and Corrections</h2>
+ <table><tr><th>#</th><th>Error Found</th><th>How Found</th><th>Correction</th></tr>
+ <tr><td>1</td><td>Missing DOCTYPE and lang attribute</td><td>W3C Validator</td><td>Added &lt;!DOCTYPE html&gt; and lang="en"</td></tr>
+ <tr><td>2</td><td>Unclosed &lt;li&gt; and &lt;p&gt; tags</td><td>Elements tab</td><td>Closed all tags</td></tr>
+ <tr><td>3</td><td>Broken links (#abot, wrong file name)</td><td>Console and Network tab (404)</td><td>Corrected href values</td></tr>
+ <tr><td>4</td><td>Images missing alt text</td><td>Lighthouse Accessibility</td><td>Added alt attributes</td></tr>
+ <tr><td>5</td><td>CSS typo: colour, missing semicolon, no unit</td><td>Styles panel (struck-through rules)</td><td>Fixed names, semicolons and units</td></tr>
+ <tr><td>6</td><td>Misaligned menu (float not cleared)</td><td>Inspect element, box model</td><td>Used flexbox</td></tr>
+ <tr><td>7</td><td>Duplicate id attribute</td><td>W3C Validator</td><td>Made every id unique</td></tr>
+ <tr><td>8</td><td>Missing charset and viewport meta tags</td><td>Lighthouse</td><td>Added both meta tags</td></tr>
+ <tr><td>9</td><td>Wrong image path (404 in Network tab)</td><td>Network tab</td><td>Fixed relative path</td></tr></table></section>
+<section class="a w"><h2>6. Before and After Code</h2>
+ <div class="two">
+ <pre><span class="bad">&lt;ul&gt;&lt;li&gt;B.Tech CSE&lt;li&gt;MCA&lt;/ul&gt;
+&lt;a href="#abot"&gt;About&lt;/a&gt;
+h1{colour:red; font-size:20}</span></pre>
+ <pre>&lt;ul&gt;&lt;li&gt;B.Tech CSE&lt;/li&gt;&lt;li&gt;MCA&lt;/li&gt;&lt;/ul&gt;
+&lt;a href="#about"&gt;About&lt;/a&gt;
+h1{color:red; font-size:20px;}</pre></div></section>
+<section class="d w"><h2>7. Developer Tools Used</h2>
+ <ul style="columns:2"><li>Elements tab: inspect and edit HTML and CSS live</li><li>Console tab: shows JavaScript errors and 404 messages</li><li>Network tab: finds broken file paths</li><li>Lighthouse: accessibility and best practice audit</li><li>Device Toolbar (Ctrl+Shift+M): test screen sizes</li><li>W3C HTML and CSS Validators: final check</li></ul></section>
+</main>
+<footer>Validated with <a href="https://validator.w3.org">W3C HTML Validator</a> and <a href="https://jigsaw.w3.org/css-validator/">CSS Validator</a>: 0 errors</footer>
+</body>
+</html>

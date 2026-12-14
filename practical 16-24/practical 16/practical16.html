@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title></title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;min-height:100vh;font:10.5pt/1.5 Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{display:flex;flex-direction:column;background:#e8eaf6;color:#1a1a2e}
+header{background:#1a237e;color:#fff;text-align:center;padding:5mm}
+header h1{font-size:21pt}
+header h1::before{content:"★ ";color:#ffd54f}
+header h1::after{content:" ★";color:#ffd54f}
+header p{color:#ffd54f;margin-top:1mm}
+header p::before{content:" |"}
+nav{background:#283593;border-top:.4mm solid #ffd54f;border-bottom:.4mm solid #ffd54f}
+nav ul{display:flex;list-style:none}
+nav li{flex:1;text-align:center}
+nav li+li{border-left:.3mm solid #5c6bc0}
+nav a{display:block;padding:2.5mm;color:#fff;text-decoration:none;font-weight:bold}
+nav a:hover{background:#ffd54f;color:#1a237e}
+nav a:active{background:#e65100}
+nav li:first-child a::before{content:"⌂ "}
+nav li:last-child a::after{content:" ➜"}
+main{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:auto}
+section{padding:3.5mm 5mm;border:.3mm solid #9fa8da}
+.a{background:#e8eaf6}.b{background:#fff8e1}.c{background:#e3f2fd}.d{background:#e8f5e9}.e{background:#fce4ec}
+.w{grid-column:1/-1}
+h2{color:#1a237e;font-size:12pt;border-bottom:.5mm solid #ffd54f;padding-bottom:.8mm;margin-bottom:1.8mm}
+h2::before{content:"§ ";color:#e65100}
+p{margin-bottom:1.5mm}
+p:first-of-type::first-letter{font-size:220%;font-weight:bold;float:left;color:#e65100;padding-right:1mm;line-height:1}
+p:first-of-type::first-line{font-weight:bold}
+ul{margin-left:5mm}
+li::marker{color:#e65100;content:"✔ "}
+li:nth-child(odd){color:#1a237e}
+li:nth-child(even){color:#2e7d32}
+li:hover{background:#ffe082}
+li:first-child{font-weight:bold}
+li:last-child{text-decoration:underline}
+blockquote{position:relative;padding:1.5mm 8mm;margin:1.5mm 0;background:#fff;border-left:1.2mm solid #1a237e;font-style:italic}
+blockquote::before{content:"“";font-size:26pt;color:#1a237e;position:absolute;left:1mm;top:-2mm}
+blockquote::after{content:"”";font-size:26pt;color:#1a237e;position:absolute;right:2mm;bottom:-6mm}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:.92em}
+th,td{border:.3mm solid #7986cb;padding:.9mm 1.8mm;text-align:left}
+tr:first-child th{background:#1a237e;color:#fff}
+tr:nth-child(even) td{background:#f3f4fb}
+tr:hover td{background:#ffe082}
+code{background:#dfe3f5;padding:0 1mm;border-radius:.8mm}
+form{display:grid;gap:1.4mm}
+input{padding:1.1mm;border:.3mm solid #64748b;border-radius:1mm}
+input::placeholder{color:#94a3b8;font-style:italic}
+input:focus{outline:.6mm solid #f59e0b;background:#fffbeb}
+input:required:invalid{border-color:#c62828}
+input:required:valid{border-color:#2e7d32}
+input:disabled{background:#e2e8f0}
+input:checked+label{color:#2e7d32;font-weight:bold}
+input:checked+label::before{content:"✔ "}
+button{padding:1.4mm;background:#1a237e;color:#fff;border:0;border-radius:1mm}
+button:hover{background:#ffd54f;color:#1a237e}
+a.ext{color:#1a237e;font-weight:bold}
+a.ext::after{content:" ↗"}
+a.ext:visited{color:#7b1fa2}
+::selection{background:#ffd54f;color:#000}
+footer{background:#1a237e;color:#fff;text-align:center;padding:3mm;font-size:9pt}
+footer::before{content:"© 2026 | "}
+footer::after{content:" | Decorative content added with CSS only"}
+@media(max-width:700px){main{grid-template-columns:1fr}}
+@media print{
+ html,body{width:210mm;height:296.8mm;min-height:0;overflow:hidden;font-size:7.8pt;line-height:1.35}
+ header{padding:4mm}header h1{font-size:19pt}
+ nav a{padding:2mm}
+ main{min-height:0;grid-template-columns:1fr 1fr;grid-auto-rows:auto}
+ section{padding:2.5mm 4mm}
+ input{padding:.7mm}button{padding:1mm}
+}
+</style>
+</head>
+<body>
+<header><h1>Pseudo-classes &amp; Pseudo-elements</h1><p>Decorative and functional content without modifying HTML</p></header>
+<nav><ul><li><a href="#s1">Classes</a></li><li><a href="#s2">Elements</a></li><li><a href="#s3">Reference</a></li><li><a href="#s4">Demo</a></li></ul></nav>
+<main>
+<section class="a" id="s1"><h2>Pseudo-classes</h2>
+ <p>A pseudo-class selects an element in a special state or position. It is written with a single colon and needs no extra class in the HTML.</p>
+ <ul><li>:hover applies when the mouse is over an element</li><li>:active applies while the element is being clicked</li><li>:focus applies to the selected input field</li><li>:nth-child(odd / even) styles alternate items</li><li>:first-child and :last-child style the edge items</li><li>:checked, :disabled, :required, :valid for form states</li><li>:visited and :link style link history</li></ul></section>
+<section class="b" id="s2"><h2>Pseudo-elements</h2>
+ <p>A pseudo-element styles a part of an element or inserts new content before or after it. It is written with a double colon.</p>
+ <blockquote>CSS can add content without touching the HTML.</blockquote>
+ <ul><li>::before inserts decorative content before the element</li><li>::after inserts icons, arrows or labels after it</li><li>::first-letter creates a drop cap</li><li>::first-line styles the first line of text</li><li>::selection, ::marker, ::placeholder</li></ul></section>
+<section class="c w" id="s3"><h2>Selector Reference</h2>
+ <table><tr><th>Selector</th><th>Type</th><th>Purpose</th><th>Selector</th><th>Type</th><th>Purpose</th></tr>
+ <tr><td>::before</td><td>Element</td><td>Insert content before</td><td>:hover</td><td>Class</td><td>Mouse over effect</td></tr>
+ <tr><td>::after</td><td>Element</td><td>Insert content after</td><td>:focus</td><td>Class</td><td>Active input field</td></tr>
+ <tr><td>::first-letter</td><td>Element</td><td>Drop cap effect</td><td>:active</td><td>Class</td><td>Pressed state</td></tr>
+ <tr><td>::first-line</td><td>Element</td><td>Style first line</td><td>:nth-child()</td><td>Class</td><td>Zebra rows and lists</td></tr>
+ <tr><td>::selection</td><td>Element</td><td>Highlight colour</td><td>:checked</td><td>Class</td><td>Ticked checkbox</td></tr>
+ <tr><td>::marker</td><td>Element</td><td>List bullet style</td><td>:required / :valid</td><td>Class</td><td>Form validation colour</td></tr>
+ <tr><td>::placeholder</td><td>Element</td><td>Hint text style</td><td>:first / :last-child</td><td>Class</td><td>Edge elements</td></tr></table></section>
+<section class="d" id="s4"><h2>Form States Demo</h2>
+ <form onsubmit="return false">
+ <input type="text" placeholder="Name (required)" required>
+ <input type="email" placeholder="Email (required)" required>
+ <input type="text" value="Disabled field" disabled>
+ <div><input type="checkbox" id="ck"><label for="ck">I accept the terms</label></div>
+ <button>Submit</button></form>
+ <p style="margin-top:1.5mm">Red border = invalid, green = valid. Click inside a field to see :focus.</p></section>
+<section class="e"><h2>Links with ::after</h2>
+ <p>Each link gets an arrow icon from CSS alone. Hover over the list items to see :hover.</p>
+ <ul><li><a class="ext" href="https://www.w3.org">W3C</a></li><li><a class="ext" href="https://developer.mozilla.org">MDN Web Docs</a></li><li><a class="ext" href="https://www.w3schools.com">W3Schools</a></li><li><a class="ext" href="https://css-tricks.com">CSS-Tricks</a></li></ul></section>
+<section class="a w"><h2>Example Code and Result</h2>
+ <table><tr><th>CSS Code</th><th>Result on the page</th></tr>
+ <tr><td><code>h1::before{content:"★ "}</code></td><td>A star appears before the page heading</td></tr>
+ <tr><td><code>a.ext::after{content:" ↗"}</code></td><td>An arrow is added after every external link</td></tr>
+ <tr><td><code>p::first-letter{font-size:220%}</code></td><td>The first letter becomes a large drop cap</td></tr>
+ <tr><td><code>li:nth-child(odd){color:blue}</code></td><td>Alternate list items get different colours</td></tr>
+ <tr><td><code>input:required:invalid{border-color:red}</code></td><td>Empty required fields show a red border</td></tr></table></section>
+</main>
+<footer></footer>
+</body>
+</html>

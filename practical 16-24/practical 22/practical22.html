@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experiment 22 - GitHub Pages Deployment</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;min-height:100vh;font:10.5pt/1.5 Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{display:flex;flex-direction:column;background:#e8eaf6;color:#1a1a2e}
+header{background:#1a237e;color:#fff;text-align:center;padding:5mm}
+header h1{font-size:21pt}
+header p{color:#ffd54f;margin-top:1mm}
+nav{background:#283593;border-top:.4mm solid #ffd54f;border-bottom:.4mm solid #ffd54f}
+nav ul{display:flex;list-style:none}
+nav li{flex:1;text-align:center}
+nav li+li{border-left:.3mm solid #5c6bc0}
+nav a{display:block;padding:2.5mm;color:#fff;text-decoration:none;font-weight:bold}
+nav a:hover{background:#ffd54f;color:#1a237e}
+main{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr}
+section{padding:3.5mm 5mm;border:.3mm solid #9fa8da}
+.a{background:#e8eaf6}.b{background:#fff8e1}.c{background:#e3f2fd}.d{background:#e8f5e9}.e{background:#fce4ec}
+.w{grid-column:1/-1}
+h2{color:#1a237e;font-size:12pt;border-bottom:.5mm solid #ffd54f;padding-bottom:.8mm;margin-bottom:1.8mm}
+p{margin-bottom:1.5mm}
+ol,ul{margin-left:5mm}
+pre{background:#0d1117;color:#7ee787;padding:2mm;border-radius:1.5mm;font:8pt/1.4 Consolas,monospace;margin:1mm 0;white-space:pre-wrap}
+code{background:#dfe3f5;padding:0 1mm;border-radius:.8mm}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:.92em}
+th,td{border:.3mm solid #7986cb;padding:.9mm 1.8mm;text-align:left}
+th{background:#1a237e;color:#fff}
+tr:nth-child(even) td{background:#f3f4fb}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+footer{background:#1a237e;color:#fff;text-align:center;padding:3mm;font-size:9pt}
+@media(max-width:700px){main,.two{grid-template-columns:1fr}}
+@media print{html,body{width:210mm;height:296.8mm;min-height:0;overflow:hidden;font-size:8.4pt;line-height:1.38}main{min-height:0;overflow:hidden;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr)}section{overflow:hidden}}
+</style>
+</head>
+<body>
+<header><h1>Deploying a Static Website on GitHub Pages</h1><p> Create the repository, upload the files and publish the site</p></header>
+<nav><ul><li><a href="#s1">Repository</a></li><li><a href="#s2">Upload</a></li><li><a href="#s3">Configure</a></li><li><a href="#s4">Verify</a></li></ul></nav>
+<main>
+<section class="a" id="s1"><h2>1. Create the Repository</h2>
+ <ol><li>Sign in to <b>github.com</b> and click <b>New repository</b>.</li><li>Name it <code>college-site</code> (or <code>username.github.io</code>).</li><li>Select <b>Public</b> visibility.</li><li>Tick <b>Add a README file</b>.</li><li>Click <b>Create repository</b>.</li></ol>
+ <pre>college-site/
+├── index.html
+├── css/style.css
+├── js/script.js
+├── images/logo.webp
+└── README.md</pre></section>
+<section class="b" id="s2"><h2>2. Upload the Files</h2>
+ <p><b>Using Git commands:</b></p>
+ <pre>git init
+git add .
+git commit -m "Initial commit"
+git branch -M main
+git remote add origin https://github.com/user/college-site.git
+git push -u origin main</pre>
+ <p><b>Without command line:</b> open the repository, click <i>Add file → Upload files</i>, drag the website files and click <b>Commit changes</b>.</p></section>
+<section class="d" id="s3"><h2>3. Configure GitHub Pages</h2>
+ <ol><li>Open the repository <b>Settings</b> tab.</li><li>Click <b>Pages</b> in the left sidebar.</li><li>Under Source choose <b>Deploy from a branch</b>.</li><li>Select branch <code>main</code> and folder <code>/ (root)</code>.</li><li>Click <b>Save</b> and wait 1 to 2 minutes.</li><li>Optional: add a custom domain and tick <b>Enforce HTTPS</b>.</li></ol></section>
+<section class="e" id="s4"><h2>4. Verify the Live Site</h2>
+ <p>Your site is published at:</p><pre>https://username.github.io/college-site/</pre>
+ <ul><li>Open the URL in a new browser tab</li><li>Check that CSS, images and links load</li><li>Look for a green tick in the Actions tab</li><li>Test on a mobile screen</li><li>Share the link with your teacher</li></ul></section>
+<section class="c w"><h2>5. Pre-deployment Checklist and Common Issues</h2>
+ <table><tr><th>Check</th><th>Why it matters</th><th>Problem</th><th>Solution</th></tr>
+ <tr><td>File named index.html</td><td>It is the home page</td><td>404 page shown</td><td>Rename to lowercase index.html</td></tr>
+ <tr><td>Relative paths</td><td>Works on any server</td><td>CSS or images missing</td><td>Use css/style.css, not C:\folder\...</td></tr>
+ <tr><td>Case-sensitive names</td><td>GitHub servers are case-sensitive</td><td>Logo.PNG not found</td><td>Match the exact file name case</td></tr>
+ <tr><td>Optimized files</td><td>Faster loading</td><td>Slow page</td><td>Compress images, minify CSS and JS</td></tr>
+ <tr><td>Updating the site</td><td>Changes need a new commit</td><td>Old page visible</td><td>Commit, push, hard refresh (Ctrl+F5)</td></tr></table></section>
+<section class="a w"><h2>6. Updating the Site Later</h2>
+ <div class="two">
+ <pre>git add .
+git commit -m "Update content"
+git push</pre>
+ <ul><li>Every push to <code>main</code> rebuilds the site automatically</li><li>Check the <b>Actions</b> tab if the build fails</li><li>Use <code>git status</code> to see changed files</li><li>Use <code>git log</code> to view past commits</li></ul></div></section>
+</main>
+<footer>© 2026  Static site deployed with GitHub Pages</footer>
+</body>
+</html>
