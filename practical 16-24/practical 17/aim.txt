@@ -1,0 +1,10 @@
+PRACTICAL 17
+============
+
+AIM:
+Develop a website by applying CSS transforms, transitions, and keyframe animations to images, buttons, cards, and other interface elements.
+
+OBJECTIVES:
+1. Apply 2D/3D CSS transforms (scale, rotate, translate, skew) to manipulate the geometry and positioning of interface elements.
+2. Create smooth, hardware-accelerated state changes on buttons, cards, and images using CSS transition properties.
+3. Design multi-step animations using @keyframes rules to bring dynamic visual motion to webpage components.

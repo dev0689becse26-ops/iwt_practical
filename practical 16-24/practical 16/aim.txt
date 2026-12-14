@@ -1,0 +1,10 @@
+PRACTICAL 16
+============
+
+AIM:
+Develop any webpage with pseudo-classes and pseudo-elements. Use pseudo-elements ::before and ::after to insert decorative or functional content without modifying HTML.
+
+OBJECTIVES:
+1. Understand and implement CSS pseudo-classes (such as :hover, :focus, :active, :nth-child) to style dynamic element states.
+2. Utilize CSS pseudo-elements (::before and ::after) along with the content property to add decorative or functional elements cleanly.
+3. Enhance webpage interactivity and visual styling without adding extra markup to the HTML structure.

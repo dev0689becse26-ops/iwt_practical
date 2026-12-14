@@ -1,0 +1,10 @@
+PRACTICAL 19
+============
+
+AIM:
+Build a student portal interface using Bootstrap Navbar, responsive navigation, forms, buttons, cards, and grid components.
+
+OBJECTIVES:
+1. Implement a collapsible, mobile-friendly navigation bar using the Bootstrap Navbar component.
+2. Design structured student login, registration, and profile forms with styled Bootstrap form controls and validation states.
+3. Organize dashboard announcements, courses, and user details cleanly using Bootstrap cards, buttons, and grid layouts.

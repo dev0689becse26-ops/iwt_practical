@@ -1,0 +1,10 @@
+PRACTICAL 23
+============
+
+AIM:
+Perform maintenance of the deployed website by updating webpage content, checking and correcting broken links, validating HTML and CSS, and verifying accessibility and responsive behavior across different screen sizes.
+
+OBJECTIVES:
+1. Update outdated text, media, and structural content on the live deployed website.
+2. Audit and repair broken internal/external hyperlinks and re-validate updated HTML and CSS code.
+3. Verify accessibility standards (semantic tags, alt attributes, contrast) and responsive behavior across multiple screen sizes.

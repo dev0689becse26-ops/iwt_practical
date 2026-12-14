@@ -1,0 +1,10 @@
+PRACTICAL 21
+============
+
+AIM:
+A responsive college event webpage contains multiple images, CSS files, and media resources. Test the webpage on different browsers and screen sizes, identify compatibility issues, and optimize its images, CSS, and media resources to improve loading performance.
+
+OBJECTIVES:
+1. Perform cross-browser and responsive viewport testing to identify rendering inconsistencies and layout breaks.
+2. Optimize images, stylesheets, and media assets (compression, proper formats, minification) to reduce file sizes and page load time.
+3. Resolve browser compatibility issues using standard fallbacks and responsive media techniques.

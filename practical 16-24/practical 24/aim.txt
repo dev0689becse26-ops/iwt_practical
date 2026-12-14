@@ -1,0 +1,10 @@
+PRACTICAL 24
+============
+
+AIM:
+Develop and deploy a complete responsive website integrating HTML5, CSS3, Bootstrap, testing, optimization, and deployment techniques as a mini project.
+
+OBJECTIVES:
+1. Architect and build a multi-section, fully responsive website combining semantic HTML5, custom CSS3, and Bootstrap components.
+2. Test, debug, and optimize the site for cross-browser compatibility, accessibility, and fast loading performance.
+3. Deploy the finalized mini-project website to a live hosting environment (such as GitHub Pages).

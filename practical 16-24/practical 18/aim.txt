@@ -1,0 +1,10 @@
+PRACTICAL 18
+============
+
+AIM:
+Develop a Web Page Layout using Bootstrap Grid System and Utility Classes.
+
+OBJECTIVES:
+1. Structure responsive multi-column layouts using Bootstrap's 12-column grid system (containers, rows, and responsive breakpoints).
+2. Rapidly style spacing, alignment, typography, colors, and display properties using built-in Bootstrap utility classes.
+3. Ensure consistent layout adaptation across desktop, tablet, and mobile viewports.
